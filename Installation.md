@@ -1,18 +1,17 @@
 # Installation/Setup
 
-## Voraussetzung
+***
 
-* Non-root User
-* Hostname 
-
-### Non-root User erstellen
+## Non-root User erstellen
 
 ```bash
 adduser ee
 usermod -a -G sudo ee
 ```
 
-### Hostnamen setzen
+***
+
+## Hostnamen setzen
 
 ```bash
 nano /etc/hostname
@@ -22,7 +21,7 @@ reboot
 
 **Nach den Anpassungen ist ein `reboot` zwingend nötig**
 
-#### Hostname testen
+### Hostname testen
 
 ```bash
 hostname
@@ -61,7 +60,7 @@ crontab -e
 Einmal pro Woche die IPs von Cloudflare aktualisieren.
 
 ```bash
-0 0 * * 1 /your/path/cloudflare-ufw/cloudflare-ufw.sh > /dev/null 2>&1
+0 0 * * 1 /home/tools/cloudflare-ufw.sh > /dev/null 2>&1
 ```
 
 ***
