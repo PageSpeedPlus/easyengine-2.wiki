@@ -96,3 +96,39 @@ bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/VirtuB
 ```
 
 ***
+
+## NGiNX konfigurieren
+
+```bash
+bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/PageSpeedPlus/easyengine/master/bash/nginx.sh)
+```
+
+### Cron Job erstellen
+
+```bash
+crontab -e
+```
+
+Einmal pro Woche die GeoIP Datenbank aktualisieren.
+
+```bash
+0 0 * * 1 /home/tools/nginx-geoip-update.sh > /dev/null 2>&1
+```
+
+***
+
+## Fail2Ban
+
+```bash
+bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/PageSpeedPlus/easyengine/master/bash/fail2ban.sh)
+```
+
+***
+
+## Monit
+
+```bash
+bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/PageSpeedPlus/easyengine/master/bash/monit.sh)
+```
+
+***
