@@ -1,6 +1,8 @@
 ## NGiNX Module
 
-### How to configure GeoIP module for Nginx
+### ngx_http_geoip_module
+
+How to configure GeoIP module for Nginx
 
 Create a folder to store the databases : 
 ```
