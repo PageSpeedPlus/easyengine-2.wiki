@@ -84,7 +84,7 @@ bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/PageSp
 ## EasyEngine installieren
 
 ```bash
-bash <(wget --no-check-certificate -O https://raw.githubusercontent.com/PageSpeedPlus/easyengine/master/bash/easyengine.sh)
+bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/PageSpeedPlus/easyengine/master/bash/easyengine.sh)
 ```
 
 ***
