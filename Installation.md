@@ -68,7 +68,8 @@ Einmal pro Woche die IPs von Cloudflare aktualisieren.
 ## Syntax Highlighten im nano Editor
 
 ```bash
-wget https://raw.githubusercontent.com/scopatz/nanorc/master/install.sh -O- | sh
+git clone https://github.com/scopatz/nanorc.git /usr/share/nano-syntax-highlighting/
+echo "include /usr/share/nano-syntax-highlighting/*.nanorc" >> /etc/nanorc
 ```
 
 ***
