@@ -13,7 +13,11 @@
 
 * [Perfect Forward Secrecy (PFS)](https://der-linux-admin.de/2015/01/nginx-sichere-ssltls-konfiguration-mit-perfect-forward-secrecy-pfs-und-wertung-von-qualys-ssl-labs/)
 
-### Benchmarks
+## PHP 7.2
+
+* [What’s New in PHP 7.2](https://kinsta.com/blog/php-7-2/)
+
+## Benchmarks
 
 * [The Definitive PHP 5.6, 7.0, 7.1, 7.2 & HHVM Benchmarks (2018)](https://kinsta.com/blog/php-7-hhvm-benchmarks/)
 * [Official PHP benchmarks](http://talks.php.net/fluent15#/wpbench)
