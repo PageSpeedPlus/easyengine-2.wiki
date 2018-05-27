@@ -80,3 +80,19 @@ bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/PageSp
 ```
 
 ***
+
+## EasyEngine installieren
+
+```bash
+bash <(wget --no-check-certificate -O https://raw.githubusercontent.com/PageSpeedPlus/easyengine/master/bash/easyengine.sh)
+```
+
+***
+
+## NGiNX kompilieren
+
+```bash
+bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/VirtuBox/nginx-ee/master/nginx-build.sh)
+```
+
+***
