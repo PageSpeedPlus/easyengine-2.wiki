@@ -36,6 +36,8 @@
 * [Caching Plugin Konfig](https://easyengine.io/docs/commands/site/standard-wordpress-sites/)
 * [redis_cache with conditional purging](https://easyengine.io/wordpress-nginx/tutorials/single-site/redis_cache-with-conditional-purging/)
 
+***
+
 ### Monitoring
 
 * [Amplify](https://amplify.nginx.com/docs/) 
