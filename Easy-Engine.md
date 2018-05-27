@@ -1,45 +1,50 @@
-## Konventionen & Dateisystemlayout
+## Dateisystemlayout
 
-Wichtig: Sie können easyengine verwenden, welches die WordPress-Nginx Siteverwaltung automatisiert.
+### EasyEngine
 
-Es gibt ein berühmtes Sprichwort, das so lautet:
+* `/var/log/ee/install.log` - Installation Log File
+* `/var/log/ee/ee.log` - EasyEngine Error Log
 
-Ein Ort für alles und jeden an seinem Platz!
+#### Standartkonfig für Websiten
 
-Das ist nicht zu leugnen. Daher widmen wir eine spezielle Seite für alle Konventionen, die wir in Wordpress-Nginx Tutorials verwendet haben.
+`nano /etc/ee/ee.conf`
 
-Diese Seite könnte ein wenig langweilig zu lesen sein. Aber es wird Ihnen helfen, alle verwendeten Konventionen in den Griff zu bekommen. Du wirst mir definitiv dafür danken, wenn du am Ende etwas brechen wirst. In diesem Panikmoment hilft Ihnen diese Seite bei der schnellen Fehlerbehebung.
+| **Konfiguration** | **Beschreibung** |
+|-------------------------------|-------------------------------------------------------------------|
+| `mysqlhost=rtcamp.com` | MariaDB Host ändern. |
+| `db-name = true` | Beim erstellen einer Site einen eigenen Datenbanknamen angeben. |
+| `db-user = true` | Beim erstellen einer Site einen eigenen Datenbankuser angeben. |
+| `prefix = true` | Beim erstellen einer Site einen eigenen Datenbankuprefix angeben. |
+| `user = rtcamp` | WordPress User definieren. |
+| `password = mypass` | WordPress Passwort definieren. |
+| `email =  yourmail@example.com` | WordPress Email definieren. |
 
-### Dateisystem-Layout
+### Nginx
 
-Bitte beachten Sie, dass das folgende Layout für Ubuntu 12.04 LTS gilt. Die meisten von ihnen sind Standardspeicherorte für entsprechende Pakete. Bleiben Sie bei der Standardeinstellung, werden Sie uns vor einigen Schwierigkeiten bewahren. Unter nicht-Ubuntu / Debian OS können einige Standorte variieren.
-
-#### Nginx
-
-##### Configuration Files:
+#### Configuration Files:
 
 * `/etc/nginx/` – all nginx related configuration will be in this folder
-* `/etc/nginx/nginx.conf `– THE (main) nginx configuration file
+* `/etc/nginx/nginx.conf ` – THE (main) nginx configuration file
 * `/etc/nginx/sites-available/` – nginx configuration for different sites will be available here
 * `/etc/nginx/sites-enables/` – symlinks to nginx configuration files which are “active”
 
-##### Log Files:
+#### Log Files:
 
 * `/var/log/nginx/` – default log directory for nginx. We will use this for logs of all sites we will create.
 * `/var/log/nginx/example.com.access.log` – access log file for example.com
 * `/var/log/nginx/example.com.error.log` – error log file for example.com
 * `/etc/logrotate.d/nginx` – this file control log-rotation policy for nginx related log files
 
-#### PHP
+### PHP
 
-##### Configuration Files:
+#### Configuration Files:
 
 * `/etc/php5/` – all php related configuration will be in this folder
 * `/etc/php5/fpm/php.ini` – THE (main) php configuration file
 * `/etc/php5/fpm/php-fpm.conf` – FPM related settings
 * `/etc/php5/fpm/conf.d/www.conf` – “www” i.e. default pool related settings
 
-##### Log Files:
+#### Log Files:
 
 Note: You may not find following files by default. They were added in by us.
 
@@ -48,19 +53,20 @@ Note: You may not find following files by default. They were added in by us.
 * `/var/log/php5-fpm/php.log` – this file will help you find slow php scripts
 * `/etc/logrotate.d/php5-fpm` – this file control how long php logs will be maintained
 
-#### MariaDB
+### MariaDB
 
-##### Configuration Files:
+#### Configuration Files:
 
 * `/etc/mysql/my.cnf` – this is mysql configuration file (not folder)
+* `/etc/mysql/conf.d/my.cnf` - MariaDB root User Daten
 
-##### Log Files:
+#### Log Files:
 
 * `/var/log/mysql/mysql.log` – mysql general/error logs
 * `/var/log/mysql/mysql-slow.log` – this file will help you find slow mysql queries
 * `/etc/logrotate.d/mysql-server` – this file control how long php logs will be maintained
 
-#### Website Structure
+### Website Structure
 
 Following is the convention we will be using for WordPress as well as non-WordPress sites.
 
@@ -87,7 +93,7 @@ Wenn Sie alle Log-Dateien unter `/var/log/nginx` location aufbewahren, können S
 
 Site-spezifische Protokollordner können das Debuggen vereinfachen. Aus Sicherheitsgründen möchten Sie möglicherweise auch einen Benutzer erstellen und ihm nur Zugriff auf eine bestimmte Site gewähren. In diesem Fall können wir auf Protokolle für diese Site zugreifen (falls erforderlich).
 
-Links:
+## Links:
 
 * [Conventions & File System Layout](https://easyengine.io/wordpress-nginx/tutorials/conventions/)
 * [FAQs](https://easyengine.io/faq/)
