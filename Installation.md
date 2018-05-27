@@ -1,18 +1,83 @@
-## UFW
+# Installation/Setup
 
-https://github.com/Paul-Reed/cloudflare-ufw
+## Voraussetzung
 
-### Scheduling
+* Non-root User
+* Hostname 
 
-Everytime the script is run, it will add any new Cloudflare IP addresses, so consider running the script weekly to ensure that it's kept up to date.  
-The script can run automatically by using cron;
+### Non-root User erstellen
 
-```sudo crontab -e```
+```bash
+adduser ee
+usermod -a -G sudo ee
+```
 
-and add the event;
+### Hostnamen setzen
 
-```0 0 * * 1 /your/path/cloudflare-ufw/cloudflare-ufw.sh > /dev/null 2>&1```
+```bash
+nano /etc/hostname
+nano /etc/hosts
+reboot
+```
 
-**OR**
+**Nach den Anpassungen ist ein `reboot` zwingend nötig**
 
-If using node-red, simply add ```sudo /your/path/cloudflare-ufw/./cloudflare-ufw.sh``` to an 'exec node' and inject it every week.
+#### Hostname testen
+
+```bash
+hostname
+hostname -f
+```
+
+Ergebnis sollte so aussehen:
+
+```bash
+ee
+ee.example.com
+```
+
+***
+
+## Ubuntu 16.04 - Grundkonfiguration
+
+```bash
+bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/PageSpeedPlus/easyengine/master/bash/ubuntu-16.04.sh)
+```
+
+***
+
+## UFW Firewall einrichten & Cloudflare IPs whitelisten
+
+```bash
+bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/PageSpeedPlus/easyengine/master/bash/ufw.sh)
+```
+
+### Cron Job erstellen
+
+```bash
+crontab -e
+```
+
+Einmal pro Woche die IPs von Cloudflare aktualisieren.
+
+```bash
+0 0 * * 1 /your/path/cloudflare-ufw/cloudflare-ufw.sh > /dev/null 2>&1
+```
+
+***
+
+## Syntax Highlighten im nano Editor
+
+```bash
+wget https://raw.githubusercontent.com/scopatz/nanorc/master/install.sh -O- | sh
+```
+
+***
+
+## MariaDB 10.2 installieren
+
+```bash
+bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/PageSpeedPlus/easyengine/master/bash/mariadb.sh)
+```
+
+***
