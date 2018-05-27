@@ -1,6 +1,6 @@
 ## EasyEngine
 
-### HTTP Authentifizierung Global konfigurieren
+### [HTTP Authentifizierung Global konfigurieren](https://easyengine.io/docs/commands/secure/)
 
 ```bash
 ee secure --auth [Optional user name] [Optional password]
