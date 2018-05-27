@@ -22,6 +22,12 @@
 
 ***
 
+### Easy Engine
+* [Conventions & File System Layout](https://easyengine.io/wordpress-nginx/tutorials/conventions/)
+* [FAQs](https://easyengine.io/faq/)
+
+***
+
 ### NGiNX
 
 #### Caching
