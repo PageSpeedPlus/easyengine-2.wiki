@@ -38,4 +38,4 @@
 
 ### Monitoring
 
-#### [Amplify](https://amplify.nginx.com/docs/) 
+* [Amplify](https://amplify.nginx.com/docs/) 
