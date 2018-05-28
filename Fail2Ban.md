@@ -1,3 +1,10 @@
+## Konfig neu laden
+
+`fail2ban-client reload`
+
+## Jail & Actions ausgeben
+
+`fail2ban-client -d`
 
 ## Jail Status abfragen
 
