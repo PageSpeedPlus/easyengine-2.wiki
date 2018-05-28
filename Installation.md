@@ -143,4 +143,6 @@ API_KEY='' sh ./install.sh
 
 ## Linux Malware Detect
 
+```bash
 bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/PageSpeedPlus/kit/master/linux-malware-detect.sh)
+```
