@@ -133,3 +133,10 @@ bash <(wget --no-check-certificate -O - https://raw.githubusercontent.com/PageSp
 ```
 
 ***
+
+## Amplify
+
+```bash
+curl -L -O https://github.com/nginxinc/nginx-amplify-agent/raw/master/packages/install.sh
+API_KEY='' sh ./install.sh
+```
