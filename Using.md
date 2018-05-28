@@ -39,7 +39,7 @@ ee secure --ip [Optional comma separated IPs]
 
 **Files**
 
-[Extplorer](https://159.89.6.233:22222/files/)
+* [Extplorer](https://159.89.6.233:22222/files/)
 
 ## UFW
 
