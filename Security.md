@@ -34,6 +34,19 @@ Replace the email address with your real address.
 
 ***
 
+## Linux Malware Detect
+
+`maldet -a /var/www -b --report SCANID danibieli.1185@gmail.com`
+
+### Update Linux Malware Detect
+
+Use the below command to update your LMD.
+
+`maldet -d`
+
+To update LMD signatures, run:
+
+`maldet -u`
 
 
 
