@@ -41,6 +41,12 @@ ee secure --ip [Optional comma separated IPs]
 
 * [Extplorer](https://159.89.6.233:22222/files/)
 
+## Fail2Ban
+
+**Zeige die letzten Aktivitäten von Fail2Ban**
+
+`tail -f /var/log/fail2ban.log`
+
 ## UFW
 
 **Zeigt die installierten Dienste des Servers an.**
