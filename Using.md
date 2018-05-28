@@ -12,6 +12,35 @@ ee secure --ip [Optional comma separated IPs]
 
 `nano /etc/ee/ee.conf`
 
+## [Dashboard](https://159.89.6.233:22222/)
+
+**Datenbank**
+
+* [Adminer](https://159.89.6.233:22222/db/adminer/)
+* [Adminer Editor](https://159.89.6.233:22222/db/adminer-editor/)
+* [Anemometer](https://159.89.6.233:22222/db/anemometer/)
+* [phpMyAdmin](https://159.89.6.233:22222/db/pma/)
+
+**Cache**
+
+* [Memcache](https://159.89.6.233:22222/cache/memcache/)
+* [Redis](https://159.89.6.233:22222/cache/redis/phpRedisAdmin/)
+* [Opcache](https://159.89.6.233:22222/cache/opcache/opgui.php)
+
+**PHP**
+
+* [PHP Info](https://159.89.6.233:22222/php/info.php)
+* [Alo](Alo)
+
+**Monitoring**
+
+* [Monit](http://159.89.6.233:2812/)
+* [Amplify](https://amplify.nginx.com/dashboard/)
+
+**Files**
+
+[Extplorer](https://159.89.6.233:22222/files/)
+
 ## UFW
 
 **Zeigt die installierten Dienste des Servers an.**
