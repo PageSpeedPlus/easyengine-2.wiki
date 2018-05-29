@@ -1,5 +1,7 @@
 ## ACME
 
+https://kb.virtubox.net/knowledgebase/how-to-issue-wildcard-ssl-certificate-with-acme-sh-nginx/
+
 `acme.sh --issue -d wpnginx.tk -d *.wpnginx.tk --dns dns_cf --keylength ec-384 `
 
 ```
