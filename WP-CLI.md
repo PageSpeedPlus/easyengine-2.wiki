@@ -122,21 +122,41 @@ wp db update
 
 ### wp theme install --activate
 
-`wp theme activate nginx-helper`
-
 `wp theme install <theme|zip|url>... [--version=<version>] [--force] [--activate] [--activate-network]`
 
-`wp theme install --activate w3-total-cache`
- 
-`wp theme install https://example.org/themes/my-super-commercial-theme.zip --activate my-super-commercial-theme`
+**WordPress Theme aktivieren**
 
-### wp theme uninstall --deactivate 
+`wp theme activate twentyseventeen`
 
-`wp theme deactivate w3-total-cache`
+**WordPress Theme installieren**
 
-`wp theme uninstall w3-total-cache`
+```bash
+wp theme install hueman
+wp theme install https://example.org/themes/my-super-commercial-theme.zip 
+```
 
-`wp theme uninstall --deactivate w3-total-cache`
+**WordPress Theme installieren und aktivieren**
+
+Aus Repository
+
+```bash
+wp theme install hueman
+wp theme install --activate hueman
+```
+
+Aus externer Quelle
+
+```bash
+wp theme install https://example.org/themes/my-super-commercial-theme.zip 
+wp theme install https://example.org/themes/my-super-commercial-theme.zip --activate my-super-commercial-theme
+```
+
+### wp theme uninstall
+
+```bash
+wp theme uninstall twentyseventeen
+wp theme uninstall twentyfifteen twentysixteen
+```
 
 ## Plugins
 
