@@ -186,7 +186,7 @@ wp theme uninstall twentyseventeen
 wp theme uninstall twentyfifteen twentysixteen
 ```
 
-## Plugins
+## WordPress Plugins
 
 `wp plugin list`
 
@@ -196,29 +196,90 @@ wp theme uninstall twentyfifteen twentysixteen
 
 `wp plugin update --all`
 
-### wp plugin install --activate
+### WordPress Plugin installieren und aktivieren
 
-`wp plugin activate nginx-helper`
+Alle Varianten können mit mehreren Plugins gleichzeitig durchgeführt werden. 
 
 `wp plugin install <plugin|zip|url>... [--version=<version>] [--force] [--activate] [--activate-network]`
 
-`wp plugin install --activate w3-total-cache`
- 
-`wp plugin install https://example.org/plugins/my-super-commercial-plugin.zip --activate my-super-commercial-plugin`
+**WordPress Plugin aktivieren**
 
-### wp plugin uninstall --deactivate 
+```bash
+wp plugin activate nginx-helper
+wp plugin activate nginx-helper w3-total-cache
+```
 
-`wp plugin deactivate w3-total-cache`
+**WordPress Plugin installieren**
 
-`wp plugin uninstall w3-total-cache`
+```bash
+wp plugin install https://example.org/plugins/my-super-commercial-plugin.zip
+wp plugin install w3-total-cache https://example.org/plugins/my-super-commercial-plugin.zip
+```
 
-`wp plugin uninstall --deactivate w3-total-cache`
+**WordPress Plugin installieren und aktivieren**
+
+```bash
+wp plugin install https://example.org/plugins/my-super-commercial-plugin.zip --activate my-super-commercial-plugin
+wp plugin install --activate w3-total-cache nginx-helper
+```
+
+### WordPress Plugin deinstallieren und deaktivieren
+
+Alle Varianten können mit mehreren Plugins gleichzeitig durchgeführt werden. 
+
+**WordPress Plugin deaktivieren**
+
+wp plugin deactivate w3-total-cache
+wp plugin deactivate w3-total-cache nginx-helper
+
+**WordPress Plugin deinstallieren**
+
+wp plugin uninstall w3-total-cache
+wp plugin uninstall w3-total-cache nginx-helper
+
+**WordPress Plugin deinstallieren und deaktivieren**
+
+wp plugin uninstall --deactivate w3-total-cache
+wp plugin uninstall --deactivate w3-total-cache nginx-helper
 
 ### Regenerate Thumbnails
 
 `wp media regenerate --yes`
 
 ### Serach & Replace
+
+**Search and replace but skip one column**
+
+`wp search-replace 'http://example.dev' 'http://example.com' --skip-columns=guid`
+
+**Run search/replace operation but dont save in database**
+
+`wp search-replace 'foo' 'bar' wp_posts wp_postmeta wp_terms --dry-run`
+
+**Run case-insensitive regex search/replace operation (slow)**
+
+`wp search-replace '\[foo id="([0-9]+)"' '[bar id="\1"' --regex --regex-flags='i'`
+
+**Turn your production multisite database into a local dev database**
+
+`wp search-replace --url=example.com example.com example.dev 'wp_*options' wp_blogs`
+
+**Search/replace to a SQL file without transforming the database**
+
+```bash
+wp search-replace foo bar --export=database.sql
+```
+
+**Bash script: Search/replace production to development url (multisite compatible)**
+
+```bash
+#!/bin/bash
+if $(wp --url=http://example.com core is-installed --network); then
+    wp search-replace --url=http://example.com 'http://example.com' 'http://example.dev' --recurse-objects --network --skip-columns=guid --skip-tables=wp_users
+else
+    wp search-replace 'http://example.com' 'http://example.dev' --recurse-objects --skip-columns=guid --skip-tables=wp_users
+fi
+```
 
 ## DB
 
