@@ -117,6 +117,28 @@ wp db update
 
 `wp rewrite structure --category_base '/kat/' --tag-base '/tag/' '/%post_id%/%postname%'`
 
+### WordPress Language
+
+Installierte Sprachen auflisten.
+
+```bash
+wp language core list --status=installed
+```
+
+**WordPress Language installieren und aktivieren**
+
+```bash
+wp language core install de_DE
+wp language core install de_DE de_CH
+wp language core activate de_DE
+```
+
+**WordPress Language deinstallieren**
+
+```bash
+wp language core uninstall de_DE
+```
+
 ## WordPress Themes
 
 `wp theme list`
