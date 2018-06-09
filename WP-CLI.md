@@ -229,18 +229,24 @@ Alle Varianten können mit mehreren Plugins gleichzeitig durchgeführt werden.
 
 **WordPress Plugin deaktivieren**
 
+```bash
 wp plugin deactivate w3-total-cache
 wp plugin deactivate w3-total-cache nginx-helper
+```
 
 **WordPress Plugin deinstallieren**
 
+```bash
 wp plugin uninstall w3-total-cache
 wp plugin uninstall w3-total-cache nginx-helper
+```
 
 **WordPress Plugin deinstallieren und deaktivieren**
 
+```bash
 wp plugin uninstall --deactivate w3-total-cache
 wp plugin uninstall --deactivate w3-total-cache nginx-helper
+```
 
 ### Regenerate Thumbnails
 
@@ -281,7 +287,7 @@ else
 fi
 ```
 
-## DB
+## WordPress Datenbank
 
 `wp db export --path=/var/www/speedword.press/htdocs/ /var/www/speedword.press/export.sql `
 
@@ -291,7 +297,7 @@ fi
 
 `wp db cli --path=/var/www/speedword.press/htdocs/`
 
-## Multisite
+## WordPress Multisite
 
 User zu Netzwerkadmin machen
 
