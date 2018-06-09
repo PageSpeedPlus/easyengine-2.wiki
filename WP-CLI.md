@@ -39,11 +39,21 @@ wp cli update
 
 `wp plugin update --all`
 
-`wp plugin install --activate w3-total-cache`
+### wp plugin install --activate
 
+`wp plugin activate nginx-helper`
+
+`wp plugin install <plugin|zip|url>... [--version=<version>] [--force] [--activate] [--activate-network]`
+
+`wp plugin install --activate w3-total-cache`
+ 
 `wp plugin install https://example.org/plugins/my-super-commercial-plugin.zip --activate my-super-commercial-plugin`
 
-`wp plugin deactivate w3-total-cache wp plugin uninstall w3-total-cache`
+### wp plugin uninstall --deactivate 
+
+`wp plugin deactivate w3-total-cache`
+
+`wp plugin uninstall w3-total-cache`
 
 `wp plugin uninstall --deactivate w3-total-cache`
 
