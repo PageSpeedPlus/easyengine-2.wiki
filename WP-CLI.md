@@ -51,6 +51,12 @@ wp core install --url=wpclidemo.dev --title="WP-CLI" --admin_user=wpcli --admin_
 
 ## wp-config.php
 
+[SUBCOMMANDS](https://developer.wordpress.org/cli/commands/config/)
+
+wp config list --format=table/csv/json/yaml
+
+
+
 ```bash
 wp core config --dbname=testing --dbuser=wp --dbpass=securepswd --dbprefix=myprefix_ --extra-php <<PHP define( 'WP_POST_REVISIONS', false ); PHP
 ```
