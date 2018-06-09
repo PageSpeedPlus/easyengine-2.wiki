@@ -17,6 +17,19 @@ wp cli update
 `cd /var/www/speedword.press/htdocs/`
 `wp --path=/var/www/speedword.press/htdocs/ comment list`
 
+## Installation
+
+**Verzeichnis erstellen & WordPress downloaden**
+
+`wp core download --path=wpclidemo.dev`
+
+Output:
+
+```bash
+Creating directory '/srv/www/wpclidemo.dev/'.
+Downloading WordPress 4.6.1 (en_US)...
+```
+
 ## Update
 
 `wp core update`
