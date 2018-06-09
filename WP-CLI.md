@@ -1,12 +1,17 @@
 # WP-CLI
 
-## Installieren Ins Home Verzeichnis
+## WP-CLI
+
+### WP-CLI installieren
 
 ```
 curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
 chmod 755 wp-cli.phar mv wp-cli.phar ~/bin/wp
-wp cli update
 ```
+
+### WP-CLI Update
+
+`wp cli update`
 
 ### WP-CLI Erweiterungen
 
@@ -30,17 +35,88 @@ Creating directory '/srv/www/wpclidemo.dev/'.
 Downloading WordPress 4.6.1 (en_US)...
 ```
 
+## wp-config.php
+
+`wp core config --dbname=testing --dbuser=wp --dbpass=securepswd --dbprefix=myprefix_ --extra-php <<PHP define( 'WP_POST_REVISIONS', false ); PHP`
+
+`wp core config --extra-php <<PHP define( 'WP_POST_REVISIONS', false ); PHP`
+`wp core config --extra-php <<PHP define( 'EMPTY_TRASH_DAYS', 2 ); PHP`
+`wp core config --extra-php <<PHP define( 'AUTOSAVE_INTERVAL', 90 ); PHP`
+`wp core config --extra-php <<PHP define( 'DISABLE_WP_CRON', true ); PHP`
+`wp core config --extra-php <<PHP define( 'WPLANG', 'de_DE' ); PHP`
+
+`wp core config --extra-php <<PHP define( 'UPLOADS', 'https://$domain/assets/img' ); PHP`
+
+`wp core config --extra-php <<PHP define( 'FS_CHMOD_DIR', ( 0755 & ~ umask() ) ); PHP`
+`wp core config --extra-php <<PHP define( 'FS_CHMOD_FILE', ( 0644 & ~ umask() ) ); PHP`
+
+`wp core config --extra-php <<PHP define( 'WP_MEMORY_LIMIT', '256M' ); PHP`
+`wp core config --extra-php <<PHP define( 'WP_MAX_MEMORY_LIMIT', '512M' ); PHP`
+
+
+
+`wp core config --extra-php <<PHP $table_prefix = 'wp1_'; PHP`
+
+`wp core config --extra-php <<PHP define( 'IMAGE_EDIT_OVERWRITE', true ); PHP`
+
+`wp core config --extra-php <<PHP define( 'WP_CACHE', true ); PHP`
+
+`wp core config --extra-php <<PHP define( 'WP_HTTP_BLOCK_EXTERNAL', true ); PHP`
+`wp core config --extra-php <<PHP define( 'WP_ACCESSIBLE_HOSTS', 'api.wordpress.org,*.github.com' ); PHP`
+
+### WP Debug
+
+`wp core config --extra-php <<PHP define( 'WP_DEBUG', true ); PHP`
+`wp core config --extra-php <<PHP define( 'SCRIPT_DEBUG', true ); PHP`
+`wp core config --extra-php <<PHP define( 'WP_DEBUG_LOG', false ); PHP`
+`wp core config --extra-php <<PHP define( 'WP_DEBUG_DISPLAY', true ); PHP`
+
 ## Update
+
+`wp cli update`
 
 `wp core update`
 
 `wp db update`
 
-`wp core config --dbname=testing --dbuser=wp --dbpass=securepswd --dbprefix=myprefix_ --extra-php <<PHP define( 'WP_DEBUG', true ); PHP`
+`wp plugin update --all`
 
-## Core Konifg
+`wp theme update --all`
 
-`wp rewrite structure --category_base '/kat/' --tag-base '/tag/' '/%post_id%'`
+
+## WordPress Einstellungen
+
+### URL Struktur
+
+`wp rewrite structure --category_base '/kat/' --tag-base '/tag/' '/%post_id%/%postname%'`
+
+## Theme
+
+`wp theme list`
+
+`wp theme status`
+
+`wp theme update twentyseventeen`
+
+`wp theme update --all`
+
+### wp theme install --activate
+
+`wp theme activate nginx-helper`
+
+`wp theme install <theme|zip|url>... [--version=<version>] [--force] [--activate] [--activate-network]`
+
+`wp theme install --activate w3-total-cache`
+ 
+`wp theme install https://example.org/themes/my-super-commercial-theme.zip --activate my-super-commercial-theme`
+
+### wp theme uninstall --deactivate 
+
+`wp theme deactivate w3-total-cache`
+
+`wp theme uninstall w3-total-cache`
+
+`wp theme uninstall --deactivate w3-total-cache`
 
 ## Plugins
 
