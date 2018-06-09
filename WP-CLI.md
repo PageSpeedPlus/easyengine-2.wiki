@@ -46,52 +46,59 @@ wp core install --url=wpclidemo.dev --title="WP-CLI" --admin_user=wpcli --admin_
 
 ## wp-config.php
 
-`wp core config --dbname=testing --dbuser=wp --dbpass=securepswd --dbprefix=myprefix_ --extra-php <<PHP define( 'WP_POST_REVISIONS', false ); PHP`
+```bash
+wp core config --dbname=testing --dbuser=wp --dbpass=securepswd --dbprefix=myprefix_ --extra-php <<PHP define( 'WP_POST_REVISIONS', false ); PHP
+```
 
-`wp core config --extra-php <<PHP define( 'WP_POST_REVISIONS', false ); PHP`
-`wp core config --extra-php <<PHP define( 'EMPTY_TRASH_DAYS', 2 ); PHP`
-`wp core config --extra-php <<PHP define( 'AUTOSAVE_INTERVAL', 90 ); PHP`
-`wp core config --extra-php <<PHP define( 'DISABLE_WP_CRON', true ); PHP`
-`wp core config --extra-php <<PHP define( 'WPLANG', 'de_DE' ); PHP`
+```bash
+wp core config --extra-php <<PHP define( 'WP_POST_REVISIONS', false ); PHP
+wp core config --extra-php <<PHP define( 'EMPTY_TRASH_DAYS', 2 ); PHP
+wp core config --extra-php <<PHP define( 'AUTOSAVE_INTERVAL', 90 ); PHP
+wp core config --extra-php <<PHP define( 'DISABLE_WP_CRON', true ); PHP
+wp core config --extra-php <<PHP define( 'WPLANG', 'de_DE' ); PHP
+```
 
-`wp core config --extra-php <<PHP define( 'UPLOADS', 'https://$domain/assets/img' ); PHP`
+`wp core config --extra-php <<PHP define( 'UPLOADS', 'https://$domain/assets/img' ); PHP``
 
-`wp core config --extra-php <<PHP define( 'FS_CHMOD_DIR', ( 0755 & ~ umask() ) ); PHP`
-`wp core config --extra-php <<PHP define( 'FS_CHMOD_FILE', ( 0644 & ~ umask() ) ); PHP`
+```bash
+wp core config --extra-php <<PHP define( 'FS_CHMOD_DIR', ( 0755 & ~ umask() ) ); PHP`
+wp core config --extra-php <<PHP define( 'FS_CHMOD_FILE', ( 0644 & ~ umask() ) ); PHP`
+```
 
-`wp core config --extra-php <<PHP define( 'WP_MEMORY_LIMIT', '256M' ); PHP`
-`wp core config --extra-php <<PHP define( 'WP_MAX_MEMORY_LIMIT', '512M' ); PHP`
+```bash
+wp core config --extra-php <<PHP define( 'WP_MEMORY_LIMIT', '256M' ); PHP`
+wp core config --extra-php <<PHP define( 'WP_MAX_MEMORY_LIMIT', '512M' ); PHP`
+```
 
-
-
-`wp core config --extra-php <<PHP $table_prefix = 'wp1_'; PHP`
+`wp core config --extra-php <<PHP $table_prefix = 'wp1_'; PHP``
 
 `wp core config --extra-php <<PHP define( 'IMAGE_EDIT_OVERWRITE', true ); PHP`
 
 `wp core config --extra-php <<PHP define( 'WP_CACHE', true ); PHP`
 
-`wp core config --extra-php <<PHP define( 'WP_HTTP_BLOCK_EXTERNAL', true ); PHP`
-`wp core config --extra-php <<PHP define( 'WP_ACCESSIBLE_HOSTS', 'api.wordpress.org,*.github.com' ); PHP`
+```bash
+wp core config --extra-php <<PHP define( 'WP_HTTP_BLOCK_EXTERNAL', true ); PHP
+wp core config --extra-php <<PHP define( 'WP_ACCESSIBLE_HOSTS', 'api.wordpress.org,*.github.com' ); PHP
+```
 
 ### WP Debug
 
-`wp core config --extra-php <<PHP define( 'WP_DEBUG', true ); PHP`
-`wp core config --extra-php <<PHP define( 'SCRIPT_DEBUG', true ); PHP`
-`wp core config --extra-php <<PHP define( 'WP_DEBUG_LOG', false ); PHP`
-`wp core config --extra-php <<PHP define( 'WP_DEBUG_DISPLAY', true ); PHP`
+```bash
+wp core config --extra-php <<PHP define( 'WP_DEBUG', true ); PHP
+wp core config --extra-php <<PHP define( 'SCRIPT_DEBUG', true ); PHP
+wp core config --extra-php <<PHP define( 'WP_DEBUG_LOG', false ); PHP
+wp core config --extra-php <<PHP define( 'WP_DEBUG_DISPLAY', true ); PHP
+```
 
 ## Update
 
-`wp cli update`
-
-`wp core update`
-
-`wp db update`
-
-`wp plugin update --all`
-
-`wp theme update --all`
-
+```bash
+wp cli update
+wp core update
+wp db update
+wp plugin update --all
+wp theme update --all
+```
 
 ## WordPress Einstellungen
 
