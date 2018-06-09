@@ -4,7 +4,7 @@
 
 ### WP-CLI installieren
 
-```
+```bash
 curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
 chmod 755 wp-cli.phar mv wp-cli.phar ~/bin/wp
 ```
@@ -19,8 +19,13 @@ chmod 755 wp-cli.phar mv wp-cli.phar ~/bin/wp
 
 ## Verzeichnis
 
-`cd /var/www/speedword.press/htdocs/`
-`wp --path=/var/www/speedword.press/htdocs/ comment list`
+Um eine Webseite mit WP CLI zu bearbeiten muss man in das root Verzeichnis der entsprechenden Domain wechseln. Innerhalb dieses Verzeichnis werden alle Befehle auf die entsprechende WordPress Instanz bezogen. Somit können theoretisch tausende WordPress Instanzen auf einem einzigen Server mit WP-CLI induviduell angesprochen werden.
+
+`cd /var/www/speedword.press/htdocs`
+
+Man kann umständlich trotzdem aus jedem Verzeichnis Befehle absetzen. Man muss zu jeder Befehlszeile den Vollen Pfad der Installation angeben, wenn man sich nicht im root Verzeichnis der Instanz befindet. 
+
+`wp comment list --path=/var/www/speedword.press/htdocs/`
 
 ## Installation
 
@@ -43,7 +48,6 @@ wp db create
 wp core install --url=wpclidemo.dev --title="WP-CLI" --admin_user=wpcli --admin_password=wpcli --admin_email=info@wp-cli.org
 ```
 
-
 ## wp-config.php
 
 ```bash
@@ -58,19 +62,19 @@ wp core config --extra-php <<PHP define( 'DISABLE_WP_CRON', true ); PHP
 wp core config --extra-php <<PHP define( 'WPLANG', 'de_DE' ); PHP
 ```
 
-`wp core config --extra-php <<PHP define( 'UPLOADS', 'https://$domain/assets/img' ); PHP``
+`wp core config --extra-php <<PHP define( 'UPLOADS', 'https://$domain/assets/img' ); PHP`
 
 ```bash
-wp core config --extra-php <<PHP define( 'FS_CHMOD_DIR', ( 0755 & ~ umask() ) ); PHP`
-wp core config --extra-php <<PHP define( 'FS_CHMOD_FILE', ( 0644 & ~ umask() ) ); PHP`
+wp core config --extra-php <<PHP define( 'FS_CHMOD_DIR', ( 0755 & ~ umask() ) ); PHP
+wp core config --extra-php <<PHP define( 'FS_CHMOD_FILE', ( 0644 & ~ umask() ) ); PHP
 ```
 
 ```bash
-wp core config --extra-php <<PHP define( 'WP_MEMORY_LIMIT', '256M' ); PHP`
-wp core config --extra-php <<PHP define( 'WP_MAX_MEMORY_LIMIT', '512M' ); PHP`
+wp core config --extra-php <<PHP define( 'WP_MEMORY_LIMIT', '256M' ); PHP
+wp core config --extra-php <<PHP define( 'WP_MAX_MEMORY_LIMIT', '512M' ); PHP
 ```
 
-`wp core config --extra-php <<PHP $table_prefix = 'wp1_'; PHP``
+`wp core config --extra-php <<PHP $table_prefix = 'wp1_'; PHP`
 
 `wp core config --extra-php <<PHP define( 'IMAGE_EDIT_OVERWRITE', true ); PHP`
 
