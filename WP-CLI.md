@@ -155,6 +155,12 @@ wp core install --url=wpclidemo.dev --title="WP-CLI" --admin_user=wpcli --admin_
 
 `wp plugin uninstall --deactivate w3-total-cache`
 
+### Regenerate Thumbnails
+
+`wp media regenerate --yes`
+
+### Serach & Replace
+
 ## DB
 
 `wp db export --path=/var/www/speedword.press/htdocs/ /var/www/speedword.press/export.sql `
