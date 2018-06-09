@@ -99,9 +99,9 @@ wp core config --extra-php <<PHP define( 'WP_DEBUG_DISPLAY', true ); PHP
 ```bash
 wp cli update
 wp core update
-wp db update
-wp plugin update --all
 wp theme update --all
+wp plugin update --all
+wp db update
 ```
 
 ## WordPress Einstellungen
