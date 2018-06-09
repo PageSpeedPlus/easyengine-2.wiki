@@ -35,6 +35,15 @@ Creating directory '/srv/www/wpclidemo.dev/'.
 Downloading WordPress 4.6.1 (en_US)...
 ```
 
+```bash
+wp core download --path=wpclidemo.dev
+cd wpclidemo.dev
+wp config create --dbname=wpclidemo --dbuser=root --dbpass=securepswd --dbprefix=myprefix
+wp db create
+wp core install --url=wpclidemo.dev --title="WP-CLI" --admin_user=wpcli --admin_password=wpcli --admin_email=info@wp-cli.org
+```
+
+
 ## wp-config.php
 
 `wp core config --dbname=testing --dbuser=wp --dbpass=securepswd --dbprefix=myprefix_ --extra-php <<PHP define( 'WP_POST_REVISIONS', false ); PHP`
@@ -155,3 +164,9 @@ Downloading WordPress 4.6.1 (en_US)...
 `sudo wp db export --path=/var/www/speedword.press/htdocs/ /var/www/speedword.press/export.sql --allow-root`
 
 `wp db cli --path=/var/www/speedword.press/htdocs/`
+
+## Multisite
+
+User zu Netzwerkadmin machen
+
+`wp super-admin add username`
