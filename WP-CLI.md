@@ -1,6 +1,4 @@
-# WP-CLI
-
-## WP-CLI
+## WP-CLI Setup & Verwalung
 
 ### WP-CLI installieren
 
@@ -8,6 +6,9 @@
 curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
 chmod 755 wp-cli.phar mv wp-cli.phar ~/bin/wp
 ```
+### WP-CLI autocomplete
+
+
 
 ### WP-CLI Update
 
@@ -17,7 +18,7 @@ chmod 755 wp-cli.phar mv wp-cli.phar ~/bin/wp
 
 `wp package install  wp-cli/find command`
 
-## Verzeichnis
+### WP-CLI benutzen
 
 Um eine Webseite mit WP CLI zu bearbeiten muss man in das root Verzeichnis der entsprechenden Domain wechseln. Innerhalb dieses Verzeichnis werden alle Befehle auf die entsprechende WordPress Instanz bezogen. Somit können theoretisch tausende WordPress Instanzen auf einem einzigen Server mit WP-CLI induviduell angesprochen werden.
 
@@ -27,7 +28,7 @@ Man kann umständlich trotzdem aus jedem Verzeichnis Befehle absetzen. Man muss 
 
 `wp comment list --path=/var/www/speedword.press/htdocs/`
 
-## Installation
+## WordPress Installation
 
 **Verzeichnis erstellen & WordPress downloaden**
 
@@ -94,7 +95,7 @@ wp core config --extra-php <<PHP define( 'WP_DEBUG_LOG', false ); PHP
 wp core config --extra-php <<PHP define( 'WP_DEBUG_DISPLAY', true ); PHP
 ```
 
-## Update
+## WordPress Update
 
 ```bash
 wp cli update
@@ -110,7 +111,7 @@ wp db update
 
 `wp rewrite structure --category_base '/kat/' --tag-base '/tag/' '/%post_id%/%postname%'`
 
-## Theme
+## WordPress Themes
 
 `wp theme list`
 
@@ -120,15 +121,19 @@ wp db update
 
 `wp theme update --all`
 
-### wp theme install --activate
+### WordPress Theme installieren und aktivieren
 
 `wp theme install <theme|zip|url>... [--version=<version>] [--force] [--activate] [--activate-network]`
 
 **WordPress Theme aktivieren**
 
+Nur mit einem Theme möglich. 
+
 `wp theme activate twentyseventeen`
 
 **WordPress Theme installieren**
+
+Mit mehreren Themes möglich. 
 
 ```bash
 wp theme install hueman
@@ -137,21 +142,16 @@ wp theme install https://example.org/themes/my-super-commercial-theme.zip
 
 **WordPress Theme installieren und aktivieren**
 
-Aus Repository
+Nur mit einem Theme möglich. 
 
 ```bash
-wp theme install hueman
 wp theme install --activate hueman
-```
-
-Aus externer Quelle
-
-```bash
-wp theme install https://example.org/themes/my-super-commercial-theme.zip 
 wp theme install https://example.org/themes/my-super-commercial-theme.zip --activate my-super-commercial-theme
 ```
 
-### wp theme uninstall
+### WordPress Theme deinstallieren
+
+Mit mehreren Themes möglich. 
 
 ```bash
 wp theme uninstall twentyseventeen
