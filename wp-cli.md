@@ -40,9 +40,12 @@ Man kann umständlich trotzdem aus jedem Verzeichnis Befehle absetzen. Man muss 
 
 ## WordPress Installation
 
-**Verzeichnis erstellen & WordPress downloaden**
+**1. Verzeichnis erstellen & WordPress downloaden**
 
-`wp core download --path=wpclidemo.dev`
+```bash
+wp core download --path=wpclidemo.dev
+cd wpclidemo.dev
+```
 
 Output:
 
@@ -51,32 +54,52 @@ Creating directory '/srv/www/wpclidemo.dev/'.
 Downloading WordPress 4.6.1 (en_US)...
 ```
 
+**2. `wp-config.php` erstellen**
+
 ```bash
-wp core download --path=wpclidemo.dev
-cd wpclidemo.dev
 wp config create --dbname=wpclidemo --dbuser=root --dbpass=securepswd --dbprefix=myprefix
+cli.org
+```
+
+**3. Datenbank erstellen**
+
+Die Datenbank wird nun mit den Angaben in der `wp-config.php` generiert.
+
+```bash
 wp db create
+```
+
+**4. WordPress Core installieren**
+
+```bash
 wp core install --url=wpclidemo.dev --title="WP-CLI" --admin_user=wpcli --admin_password=wpcli --admin_email=info@wp-cli.org
 ```
 
-## wp-config.php
+## `wp-config.php`
 
 [SUBCOMMANDS](https://developer.wordpress.org/cli/commands/config/)
 
-wp config list --format=table/csv/json/yaml
+`wp config list --format=table/csv/json/yaml`
 
-
+wp config edit
 
 ```bash
-wp core config --dbname=testing --dbuser=wp --dbpass=securepswd --dbprefix=myprefix_ --extra-php <<PHP define( 'WP_POST_REVISIONS', false ); PHP
+wp config create --dbname=testing --dbuser=wp --dbpass=securepswd --extra-php <<PHP
+define( 'WP_POST_REVISIONS', false );
+define( 'EMPTY_TRASH_DAYS', 2 );
+define( 'AUTOSAVE_INTERVAL', 90 );
+define( 'DISABLE_WP_CRON', true );
+PHP
 ```
 
+### Zusätzliche Konfigurationen der `wp-config.php`
+
 ```bash
-wp core config --extra-php <<PHP define( 'WP_POST_REVISIONS', false ); PHP
-wp core config --extra-php <<PHP define( 'EMPTY_TRASH_DAYS', 2 ); PHP
-wp core config --extra-php <<PHP define( 'AUTOSAVE_INTERVAL', 90 ); PHP
-wp core config --extra-php <<PHP define( 'DISABLE_WP_CRON', true ); PHP
-wp core config --extra-php <<PHP define( 'WPLANG', 'de_DE' ); PHP
+define( 'WP_POST_REVISIONS', false );
+define( 'EMPTY_TRASH_DAYS', 2 );
+define( 'AUTOSAVE_INTERVAL', 90 );
+define( 'DISABLE_WP_CRON', true );
+define( 'IMAGE_EDIT_OVERWRITE', true );
 ```
 
 `wp core config --extra-php <<PHP define( 'UPLOADS', 'https://$domain/assets/img' ); PHP`
@@ -90,10 +113,6 @@ wp core config --extra-php <<PHP define( 'FS_CHMOD_FILE', ( 0644 & ~ umask() ) )
 wp core config --extra-php <<PHP define( 'WP_MEMORY_LIMIT', '256M' ); PHP
 wp core config --extra-php <<PHP define( 'WP_MAX_MEMORY_LIMIT', '512M' ); PHP
 ```
-
-`wp core config --extra-php <<PHP $table_prefix = 'wp1_'; PHP`
-
-`wp core config --extra-php <<PHP define( 'IMAGE_EDIT_OVERWRITE', true ); PHP`
 
 `wp core config --extra-php <<PHP define( 'WP_CACHE', true ); PHP`
 
