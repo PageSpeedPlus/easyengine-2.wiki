@@ -1,3 +1,5 @@
+![WP-CLI Logo](https://i0.wp.com/make.wordpress.org/cli/files/2017/05/wp-cli-bw@400px.jpg)
+
 ## WP-CLI Setup & Verwalung
 
 ### WP-CLI installieren
