@@ -306,6 +306,9 @@ else
     wp search-replace 'http://example.com' 'http://example.dev' --recurse-objects --skip-columns=guid --skip-tables=wp_users
 fi
 ```
+# Von bestehenden Posts Kommentare und Pingbacks deaktivieren
+wp post list --format=ids | xargs wp post update --comment_status=closed
+wp post list --format=ids | xargs wp post update --ping_status=closed
 
 ## WordPress Datenbank
 
