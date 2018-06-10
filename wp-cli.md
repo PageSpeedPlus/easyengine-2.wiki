@@ -81,7 +81,7 @@ wp core install --url=wpclidemo.dev --title="WP-CLI" --admin_user=wpcli --admin_
 
 `wp config list --format=table/csv/json/yaml`
 
-wp config edit
+`EDITOR=nano wp config edit`
 
 ```bash
 wp config create --dbname=testing --dbuser=wp --dbpass=securepswd --extra-php <<PHP
