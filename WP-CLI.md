@@ -1,4 +1,4 @@
-![WP-CLI Logo](https://i0.wp.com/make.wordpress.org/cli/files/2017/05/wp-cli-bw@400px.jpg)
+![WP-CLI Logo](https://raw.githubusercontent.com/PageSpeedPlus/easyengine/master/docs/assets/img/WP-CLI-logo-landscape-black-white.png)
 
 ## WP-CLI Setup & Verwalung
 
