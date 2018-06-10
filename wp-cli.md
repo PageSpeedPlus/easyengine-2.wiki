@@ -102,6 +102,11 @@ define( 'DISABLE_WP_CRON', true );
 define( 'IMAGE_EDIT_OVERWRITE', true );
 ```
 
+`wp config set WP_POST_REVISIONS false --raw`
+
+`wp config set DISABLE_WP_CRON true --raw`
+
+
 `wp core config --extra-php <<PHP define( 'UPLOADS', 'https://$domain/assets/img' ); PHP`
 
 ```bash
@@ -122,6 +127,8 @@ wp core config --extra-php <<PHP define( 'WP_ACCESSIBLE_HOSTS', 'api.wordpress.o
 ```
 
 ### WP Debug
+
+`wp config set WP_DEBUG true --raw`
 
 ```bash
 wp core config --extra-php <<PHP define( 'WP_DEBUG', true ); PHP
