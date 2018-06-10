@@ -4,11 +4,17 @@
 
 ```bash
 curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
-chmod 755 wp-cli.phar mv wp-cli.phar ~/bin/wp
+chmod 755 wp-cli.phar
+chown root:www-data /usr/bin
+chmod 770 /usr/bin
+mv wp-cli.phar /usr/bin/wp
 ```
 ### WP-CLI autocomplete
 
-
+cd /var/www
+wget https://raw.githubusercontent.com/wp-cli/wp-cli/master/utils/wp-completion.bash
+chmod +x wp-completion.bash
+source /var/www/wp-completion.bash
 
 ### WP-CLI Update
 
