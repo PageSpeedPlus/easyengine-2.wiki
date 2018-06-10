@@ -144,6 +144,20 @@ wp language core activate de_DE
 ```bash
 wp language core uninstall de_DE
 ```
+## WordPress Post
+
+**Create a new post.**
+
+`wp post create --post_type=post --post_title='A sample post'`
+
+**Update an existing post.**
+
+`wp post update 123 --post_status=draft`
+
+**Delete an existing post.**
+
+`wp post delete 123`
+
 
 ## WordPress Themes
 
@@ -308,3 +322,4 @@ fi
 User zu Netzwerkadmin machen
 
 `wp super-admin add username`
+
