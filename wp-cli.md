@@ -40,6 +40,8 @@ Man kann umständlich trotzdem aus jedem Verzeichnis Befehle absetzen. Man muss 
 
 ## WordPress Installation
 
+https://make.wordpress.org/cli/handbook/installing/
+
 **1. Verzeichnis erstellen & WordPress downloaden**
 
 ```bash
