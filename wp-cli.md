@@ -237,6 +237,11 @@ Mit mehreren Themes möglich.
 wp theme uninstall twentyseventeen
 wp theme uninstall twentyfifteen twentysixteen
 ```
+### WordPress Child Theme
+
+```bash
+wp scaffold child-theme hueman-pagespeed-plus --parent_theme=hueman
+```
 
 ## WordPress Plugins
 
